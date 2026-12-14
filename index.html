@@ -98,7 +98,7 @@ body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1d2b4d,#0c1426 60%)
   <div class="tint" id="tint"></div>
   <div class="shade"></div>
   <div class="chip" id="chip">준비 중…</div>
-  <div class="hud"><span class="pill heart" id="aff">♥ 50</span><button id="logBtn" type="button">점검표</button></div>
+  <div class="hud"><span class="pill heart" id="aff">♥ 50</span><button id="sndBtn" type="button" aria-label="소리 켜기/끄기">🔊</button><button id="logBtn" type="button">점검표</button></div>
   <div id="over"></div>
   <div id="ui"></div>
   <div class="log" id="log"><h3>점검 기록</h3><ol id="logList"></ol></div>
@@ -109,6 +109,25 @@ const $=id=>document.getElementById(id);
 const DEBUG=/debug/.test(location.search+location.hash)||/claude/.test(location.hostname);
 if(!DEBUG)$('stage').classList.add('debugoff');
 const SITE='https://chaesorablue.github.io/soloday/';
+/* ---- 소리: 배경음악 2곡(자체 작곡) + 효과음·말소리는 Web Audio로 합성 ---- */
+const SND={on:localStorage.getItem('soloday_snd')!=='off',ctx:null,cur:null,bgm:{}};
+if(DEBUG)window._snd=SND;
+['main','sad'].forEach(k=>{const a=new Audio(`audio/bgm_${k}.mp3`);a.loop=true;a.preload='auto';a.volume=0;SND.bgm[k]=a});
+function actx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)SND.ctx=new C()}if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+function fade(a,to,ms=900){clearInterval(a._f);const from=a.volume,t0=performance.now();if(to>0&&a.paused)a.play().catch(()=>{});a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);if(to===0)a.pause()}},40)}
+function music(k){SND.want=k;if(!SND.on)return;if(SND.cur===k&&!SND.bgm[k].paused)return;Object.entries(SND.bgm).forEach(([n,a])=>fade(a,n===k?(k==='sad'?.5:.42):0,k?1200:700));SND.cur=k}
+function tone(f,t,dur,vol,type='sine',slide=0){const c=SND.ctx;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+function sfx(name,arg){if(!SND.on)return;const c=actx();if(!c)return;const t=c.currentTime;
+  if(name==='tap')tone(880,t,.05,.05,'triangle');
+  else if(name==='pick'){tone(660,t,.25,.09);tone(990,t+.07,.3,.07)}
+  else if(name==='up'){[784,988,1319].forEach((f,i)=>tone(f,t+i*.08,.35,.08,'triangle'));tone(2637,t+.26,.5,.025)}
+  else if(name==='soft'){tone(587,t,.3,.07,'triangle');tone(698,t+.1,.35,.06,'triangle')}
+  else if(name==='lock')tone(1200,t,.4,.05,'sine',.5);
+  else if(name==='happy'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,t+i*.11,.8,.08,'triangle'))}
+  else if(name==='sad'){[440,415,349].forEach((f,i)=>tone(f,t+i*.28,.9,.07,'sine'))}
+  else if(name==='blip'){tone(arg*(1+(Math.random()-.5)*.12),t,.06,.035,'square');}
+}
+function setSnd(on){SND.on=on;localStorage.setItem('soloday_snd',on?'on':'off');$('sndBtn').textContent=on?'🔊':'🔇';if(on){actx();if(SND.want)music(SND.want)}else{Object.values(SND.bgm).forEach(a=>fade(a,0,300));SND.cur=null}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S,st,route,seq=[],lines=[],li=0,onDone=null,unlocked=false,path=[];
 const TINT={FIRST_TALK:'rgba(255,220,180,.06)',REACT_GOOD:'rgba(255,170,190,.12)',REACT_SOSO:'rgba(90,110,150,.22)',DATE:'linear-gradient(180deg,rgba(255,140,80,.28),rgba(120,40,60,.15))',INTERVIEW:'radial-gradient(70% 55% at 50% 35%,transparent,rgba(0,0,0,.75))',END_HAPPY:'linear-gradient(180deg,rgba(30,50,120,.45),rgba(255,170,120,.12))',END_SAD:'linear-gradient(180deg,rgba(15,25,60,.6),rgba(15,25,60,.35))'};
@@ -124,6 +143,7 @@ function cam(step){const m=mood,s=m.s+(step?Math.random()*.06:0);$('cam').style.
 function fx(name){const b=$('bg');b.classList.remove('hop','sink','talk');if(!name)return;void b.offsetWidth;b.classList.add(name)}
 function scene(img,chip,tint,key,vid){
   const b=$('bg'),v=$('vid');mood={s:1.1,f:'none',...(MOOD[key]||{})};
+  if(key)music(key==='REACT_SOSO'||key==='END_SAD'?'sad':'main');
   b.style.backgroundImage=img?`url(img/${img}.jpg)`:'none';$('tint').style.background=tint||'transparent';$('chip').textContent=chip;
   $('cam').style.transition='none';$('cam').style.transform=`scale(${(mood.s-.05).toFixed(3)})`;void $('cam').offsetWidth;$('cam').style.transition='';cam(false);fx(mood.fx);
   v.classList.remove('on');v.onplaying=null;v.onloadeddata=null;v.dataset.id='';v.removeAttribute('src');v.load();
@@ -139,12 +159,13 @@ function showLine(){
   const lock=l.lock&&!unlocked;full=fill(l.text);
   $('ui').innerHTML=`<div class="box" id="box" role="button" tabindex="0">${nar?'':`<div class="who" style="color:${esc(c.color)}">${esc(c.name)}</div>`}<div class="say ${nar?'nar':''} ${l.style==='whisper'?'whisper':''} ${lock?'locked':''}" id="say">${lock?esc(full):''}</div>${lock?`<button class="unlock" id="un" type="button">🔒 속마음 엿보기 (지금은 무료)</button>`:'<div class="tap" id="tapHint" style="visibility:hidden">탭해서 계속 ▸</div>'}</div>`;
   if(li>0||!mood.fx)cam(true);
-  if(lock){$('un').onclick=e=>{e.stopPropagation();unlocked=true;log('잠금 해제: '+S.products[l.lock].name);showLine()};$('box').onclick=null;return}
+  if(lock){$('un').onclick=e=>{e.stopPropagation();unlocked=true;sfx('lock');log('잠금 해제: '+S.products[l.lock].name);showLine()};$('box').onclick=null;return}
   /* 글자가 한 자씩 나오는 동안 말하는 사람이면 사진이 말하듯 살짝 움직임 */
   done=false;let i=0;const el=$('say'),chars=[...full];
   if(!nar&&l.style!=='whisper')fx('talk');
-  timer=setInterval(()=>{i++;el.textContent=chars.slice(0,i).join('');if(i>=chars.length)finishType()},nar?34:42);
-  const go=()=>{if(!done)return finishType();li++;showLine()};$('box').onclick=go;$('box').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('box').focus();
+  const pitch=nar||l.style==='whisper'?0:(/^W/.test(l.speaker)?560:/^M/.test(l.speaker)?300:0);
+  timer=setInterval(()=>{i++;el.textContent=chars.slice(0,i).join('');if(pitch&&i%2===0&&/\S/.test(chars[i-1]||''))sfx('blip',pitch);if(i>=chars.length)finishType()},nar?34:42);
+  const go=()=>{if(!done)return finishType();sfx('tap');li++;showLine()};$('box').onclick=go;$('box').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};$('box').focus();
 }
 function ask(prompt,opts,pick){
   $('ui').innerHTML=`<div class="choices">${prompt?`<p class="q">${esc(prompt)}</p>`:''}${opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`;
@@ -171,7 +192,7 @@ function run(id){
     scene(null,'첫인상 선택');
     $('ui').innerHTML=`<div class="grid"><h2>${esc(n.prompt)}</h2><div class="cards">${route.targets.map(k=>{const c=S.cast[k];return`<button class="card" type="button" data-k="${k}"><img src="img/${k}.jpg" alt="${esc(c.name)}"><span>${esc(c.name)}<small>${c.age}세 · ${esc(c.job)}</small></span></button>`}).join('')}</div></div>`;
     $('ui').querySelectorAll('.card').forEach(b=>b.onclick=()=>{
-      const k=b.dataset.k;st.firstPick=k;const hit=k===route.partner;
+      const k=b.dataset.k;st.firstPick=k;const hit=k===route.partner;sfx(hit?'up':'pick');
       if(hit)st.affection+=n.effects.ifPartner.affection;aff();
       path.push('첫인상 '+S.cast[k].name+(hit?' (+15)':' (0)'));log(path.at(-1));
       scene(route.partner,'제작진 발표');talk(n.after,()=>run(route.firstNode));
@@ -183,14 +204,14 @@ function run(id){
   log('장면 '+id);
   const arr=n.variants?n.variants.find(v=>when(v.when)).lines:n.lines;
   talk(arr,()=>{
-    if(n.choice)return ask(null,n.choice.options,o=>{st.affection+=o.effects.affection;aff();path.push(n.choice.id+' +'+o.effects.affection);log('선택 '+n.choice.id+': +'+o.effects.affection+' → '+st.affection);run(o.next)});
+    if(n.choice)return ask(null,n.choice.options,o=>{st.affection+=o.effects.affection;aff();sfx(o.effects.affection>=15?'up':'soft');path.push(n.choice.id+' +'+o.effects.affection);log('선택 '+n.choice.id+': +'+o.effects.affection+' → '+st.affection);run(o.next)});
     if(n.ending)return ending(n.ending);
     run(n.next);
   });
 }
 function ending(e){
   const hid=e.unlockHidden&&when(e.unlockHidden);
-  log('엔딩 '+e.id+' · '+st.affection+'점');
+  log('엔딩 '+e.id+' · '+st.affection+'점');sfx(/happy/i.test(e.id)?'happy':'sad');
   $('ui').innerHTML=`<div class="end"><h2>${esc(e.title)}</h2><div class="score">♥ ${st.affection}</div><div class="path">${esc(path.join(' → '))}</div>${hid?'<div class="hidden">✨ 히든 엔딩 조건 달성! 다음 화에서 열려요</div>':''}${e.retry?'<p class="note">'+esc(S.cast[route.partner].name)+'의 마음을 얻으려면 85점이 필요해요.</p>':''}<div class="share"><button id="shCard" type="button">📸 결과 카드</button><button id="shLink" type="button">🔗 친구에게 공유</button><button class="wide" id="other" type="button">${st.route==='M'?'여자':'남자'} 출연자로도 해 보기</button></div><button class="big f" id="again" type="button">처음부터 다시</button></div>`;
   $('again').onclick=title;
   const nm=S.cast[route.partner].name,name=nm+(((nm.charCodeAt(nm.length-1)-0xAC00)%28)?'과':'와'),happy=/happy/i.test(e.id),score=st.affection,r=st.route;
@@ -226,10 +247,12 @@ async function shareCard(e,name,happy,score){
 function title(){
   st={...S.state,affection:S.meta.rules.affectionStart};unlocked=false;path=[];aff();
   scene('W1','타이틀');
-  $('ui').innerHTML=`<div class="title"><p>겨울 바닷가, 4대4 연애 리얼리티</p><h1>너와 나의<br><em>솔로데이</em></h1><p>어떤 출연자로 입장할까요?</p><button class="big m" id="gm" type="button">남자 출연자로 입장</button><button class="big f" id="gf" type="button">여자 출연자로 입장</button><p class="note">1화 무료 · 약 5분 · 소리 없이 즐길 수 있어요<br>등장인물과 영상은 AI로 만든 가상 인물이에요 · 재미용</p></div>`;
-  const start=r=>{route=S.routes[r];st.route=r;$('logList').innerHTML='';log('루트 '+(r==='M'?'남자':'여자')+' 시작, 호감도 50');run('INTRO_SEQ')};
+  $('ui').innerHTML=`<div class="title"><p>겨울 바닷가, 4대4 연애 리얼리티</p><h1>너와 나의<br><em>솔로데이</em></h1><p>어떤 출연자로 입장할까요?</p><button class="big m" id="gm" type="button">남자 출연자로 입장</button><button class="big f" id="gf" type="button">여자 출연자로 입장</button><p class="note">1화 무료 · 약 5분 · 🔊 소리를 켜고 즐겨 보세요<br>등장인물과 영상은 AI로 만든 가상 인물이에요 · 재미용</p></div>`;
+  const start=r=>{actx();music('main');sfx('pick');route=S.routes[r];st.route=r;$('logList').innerHTML='';log('루트 '+(r==='M'?'남자':'여자')+' 시작, 호감도 50');run('INTRO_SEQ')};
   $('gm').onclick=()=>start('M');$('gf').onclick=()=>start('F');
 }
+$('sndBtn').textContent=SND.on?'🔊':'🔇';$('sndBtn').onclick=e=>{e.stopPropagation();setSnd(!SND.on)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.values(SND.bgm).forEach(a=>a.pause());else if(SND.on&&SND.cur)SND.bgm[SND.cur].play().catch(()=>{})});
 $('logBtn').onclick=()=>$('log').classList.toggle('on');
 $('log').onclick=()=>$('log').classList.remove('on');
 fetch('story.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{S=d;title()}).catch(()=>{$('chip').textContent='story.json을 불러오지 못했어요'});
