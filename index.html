@@ -109,6 +109,7 @@ const $=id=>document.getElementById(id);
 const DEBUG=/debug/.test(location.search+location.hash)||/claude/.test(location.hostname);
 if(!DEBUG)$('stage').classList.add('debugoff');
 const SITE='https://chaesorablue.github.io/soloday/';
+const jo=(w,a,b)=>((w.charCodeAt(w.length-1)-0xAC00)%28?a:b);
 /* ---- 소리: 배경음악 2곡(자체 작곡) + 효과음·말소리는 Web Audio로 합성 ---- */
 const SND={on:localStorage.getItem('soloday_snd')!=='off',ctx:null,cur:null,bgm:{}};
 if(DEBUG)window._snd=SND;
@@ -195,7 +196,10 @@ function run(id){
       const k=b.dataset.k;st.firstPick=k;const hit=k===route.partner;sfx(hit?'up':'pick');
       if(hit)st.affection+=n.effects.ifPartner.affection;aff();
       path.push('첫인상 '+S.cast[k].name+(hit?' (+15)':' (0)'));log(path.at(-1));
-      scene(route.partner,'제작진 발표');talk(n.after,()=>run(route.firstNode));
+      const pn=S.cast[route.partner].name,kn=S.cast[k].name,rv=S.cast[route.rival].name;
+      const after=hit?[{speaker:'narrator',text:`${rv}도 ${pn}에게 표를 던졌어요. 시작부터 경쟁자가 생겼네요.`},{speaker:'narrator',text:`그리고 제작진이 뽑은 첫 1:1 데이트 상대는… ${pn}! 마음이 통했어요. (호감도 +15)`}]
+        :[{speaker:'narrator',text:`당신은 ${kn}에게 첫인상 표를 던졌어요.`},{speaker:'narrator',text:`그런데 제작진이 뽑은 첫 1:1 데이트 상대는… ${pn}!`},{speaker:'narrator',text:`${kn}${jo(kn,'과','와')}의 이야기는 다음 화에서 이어져요. 지금은 ${pn}의 마음을 열어 볼 차례예요.`}];
+      scene(route.partner,'제작진 발표');talk(after,()=>run(route.firstNode));
     });return;
   }
   if(n.type==='branch'){const r=n.rules.find(r=>when(r.when));log('분기 '+id+' → '+r.next+' (호감도 '+st.affection+')');return run(r.next)}
