@@ -1,682 +1,2050 @@
 {
-  "meta": {
-    "id": "soloday_ep1",
-    "title": "너와 나의 솔로데이",
-    "version": "0.3.0",
-    "aspect": "9:16",
-    "assetBase": "assets/",
-    "startNode": "GENDER_SELECT",
-    "rules": {
-      "affectionStart": 50,
-      "firstPickBonus": 15,
-      "happyThreshold": 85,
-      "hiddenThreshold": 100
-    },
-    "videos": [
-      "I_M1",
-      "I_M2",
-      "I_M3",
-      "I_M4",
-      "I_W1",
-      "I_W2",
-      "I_W3",
-      "I_W4",
-      "M1_DATE",
-      "M1_END_HAPPY",
-      "M1_END_SAD",
-      "M1_FIRST_TALK",
-      "M1_INTERVIEW",
-      "M1_REACT_GOOD",
-      "M1_REACT_SOSO",
-      "W1_DATE",
-      "W1_END_HAPPY",
-      "W1_END_SAD",
-      "W1_FIRST_TALK",
-      "W1_INTERVIEW",
-      "W1_REACT_GOOD",
-      "W1_REACT_SOSO"
-    ]
+ "meta": {
+  "id": "soloday_ep1",
+  "title": "너와 나의 솔로데이",
+  "version": "1.2.0",
+  "aspect": "9:16",
+  "assetBase": "assets/",
+  "startNode": "GENDER_SELECT",
+  "rules": {
+   "affectionStart": 50,
+   "firstPickBonus": 15,
+   "happyThreshold": 85,
+   "hiddenThreshold": 100
   },
-  "state": {
-    "route": null,
-    "firstPick": null,
-    "affection": 50
+  "videos": [
+   "I_M1",
+   "I_M2",
+   "I_M3",
+   "I_M4",
+   "I_W1",
+   "I_W2",
+   "I_W3",
+   "I_W4",
+   "M1_DATE",
+   "M1_END_HAPPY",
+   "M1_END_SAD",
+   "M1_FIRST_TALK",
+   "M1_INTERVIEW",
+   "M1_REACT_GOOD",
+   "M1_REACT_SOSO",
+   "W1_DATE",
+   "W1_END_HAPPY",
+   "W1_END_SAD",
+   "W1_FIRST_TALK",
+   "W1_INTERVIEW",
+   "W1_REACT_GOOD",
+   "W1_REACT_SOSO",
+   "W2_DATE",
+   "W2_END_HAPPY",
+   "W2_END_SAD",
+   "W2_FIRST_TALK",
+   "W2_INTERVIEW",
+   "W2_REACT_GOOD",
+   "W2_REACT_SOSO",
+   "W3_DATE",
+   "W3_END_SAD",
+   "W3_FIRST_TALK",
+   "W3_INTERVIEW",
+   "W3_REACT_GOOD",
+   "W3_REACT_SOSO",
+   "W4_DATE",
+   "W4_END_HAPPY",
+   "W4_FIRST_TALK",
+   "W4_INTERVIEW",
+   "W4_REACT_GOOD",
+   "W4_REACT_SOSO",
+   "W3_END_HAPPY",
+   "W4_END_SAD",
+   "M2_FIRST_TALK",
+   "M2_REACT_GOOD",
+   "M2_REACT_SOSO",
+   "M2_DATE",
+   "M2_INTERVIEW",
+   "M2_END_HAPPY",
+   "M2_END_SAD",
+   "M3_FIRST_TALK",
+   "M3_REACT_GOOD",
+   "M3_REACT_SOSO",
+   "M3_DATE",
+   "M3_INTERVIEW",
+   "M3_END_HAPPY",
+   "M3_END_SAD",
+   "M4_FIRST_TALK",
+   "M4_REACT_GOOD",
+   "M4_REACT_SOSO",
+   "M4_DATE",
+   "M4_INTERVIEW",
+   "M4_END_HAPPY",
+   "M4_END_SAD"
+  ]
+ },
+ "state": {
+  "route": null,
+  "firstPick": null,
+  "affection": 50
+ },
+ "cast": {
+  "W1": {
+   "name": "지영",
+   "age": 29,
+   "job": "그림책 일러스트레이터",
+   "gender": "F",
+   "color": "#F4A7B9",
+   "intro": "I_W1.mp4",
+   "poster": "I_W1.jpg",
+   "introLine": "아… 안녕하세요. 지영이에요. 잘 부탁드려요."
   },
-  "cast": {
-    "W1": {
-      "name": "지영",
-      "age": 29,
-      "job": "그림책 일러스트레이터",
-      "gender": "F",
-      "color": "#F4A7B9",
-      "intro": "I_W1.mp4",
-      "poster": "I_W1.jpg",
-      "introLine": "아… 안녕하세요. 지영이에요. 잘 부탁드려요."
-    },
-    "W2": {
-      "name": "민정",
-      "age": 31,
-      "job": "대학병원 간호사",
-      "gender": "F",
-      "color": "#9FB8D9",
-      "intro": "I_W2.mp4",
-      "poster": "I_W2.jpg",
-      "introLine": "민정입니다. 돌려 말하는 거 잘 못해요. 미리 말해 둘게요."
-    },
-    "W3": {
-      "name": "수아",
-      "age": 27,
-      "job": "필라테스 강사",
-      "gender": "F",
-      "color": "#FFB3C7",
-      "intro": "I_W3.mp4",
-      "poster": "I_W3.jpg",
-      "introLine": "안녕하세요~ 수아예요! 여기 바다 진짜 예쁘다!"
-    },
-    "W4": {
-      "name": "은지",
-      "age": 33,
-      "job": "회계사",
-      "gender": "F",
-      "color": "#C9A27E",
-      "intro": "I_W4.mp4",
-      "poster": "I_W4.jpg",
-      "introLine": "은지예요. …다들 첫인상이 재밌네요."
-    },
-    "M1": {
-      "name": "성훈",
-      "age": 31,
-      "job": "동네 빵집 사장",
-      "gender": "M",
-      "color": "#7C9CC9",
-      "intro": "I_M1.mp4",
-      "poster": "I_M1.jpg",
-      "introLine": "아, 빵 좀 구워 왔는데… 드실래요? 성훈이에요."
-    },
-    "M2": {
-      "name": "민수",
-      "age": 29,
-      "job": "소방관",
-      "gender": "M",
-      "color": "#E07A5F",
-      "intro": "I_M2.mp4",
-      "poster": "I_M2.jpg",
-      "introLine": "민수입니다! 짐 무거운 거 있으면 저 부르세요."
-    },
-    "M3": {
-      "name": "현우",
-      "age": 32,
-      "job": "건축가",
-      "gender": "M",
-      "color": "#8D99AE",
-      "intro": "I_M3.mp4",
-      "poster": "I_M3.jpg",
-      "introLine": "현우예요. 반갑습니다."
-    },
-    "M4": {
-      "name": "정호",
-      "age": 28,
-      "job": "게임 개발자",
-      "gender": "M",
-      "color": "#81B29A",
-      "intro": "I_M4.mp4",
-      "poster": "I_M4.jpg",
-      "introLine": "정호예요! 저 이런 데 처음이라 완전 떨려요, 진짜로."
-    },
-    "narrator": {
-      "name": "",
-      "color": "#FFFFFF"
-    }
+  "W2": {
+   "name": "민정",
+   "age": 31,
+   "job": "대학병원 간호사",
+   "gender": "F",
+   "color": "#9FB8D9",
+   "intro": "I_W2.mp4",
+   "poster": "I_W2.jpg",
+   "introLine": "민정입니다. 돌려 말하는 거 잘 못해요. 미리 말해 둘게요."
   },
-  "routes": {
-    "M": {
-      "label": "남자 출연자로 입장",
-      "targets": [
-        "W1",
-        "W2",
-        "W3",
-        "W4"
-      ],
-      "rivals": [
-        "M2",
-        "M3",
-        "M4"
-      ],
-      "partner": "W1",
-      "rival": "M2",
-      "firstNode": "W1_FIRST_TALK",
-      "available": true
-    },
-    "F": {
-      "label": "여자 출연자로 입장",
-      "targets": [
-        "M1",
-        "M2",
-        "M3",
-        "M4"
-      ],
-      "rivals": [
-        "W2",
-        "W3",
-        "W4"
-      ],
-      "partner": "M1",
-      "rival": "W2",
-      "firstNode": "M1_FIRST_TALK",
-      "available": true
-    }
+  "W3": {
+   "name": "수아",
+   "age": 27,
+   "job": "필라테스 강사",
+   "gender": "F",
+   "color": "#FFB3C7",
+   "intro": "I_W3.mp4",
+   "poster": "I_W3.jpg",
+   "introLine": "안녕하세요~ 수아예요! 여기 바다 진짜 예쁘다!"
   },
-  "nodes": {
-    "GENDER_SELECT": {
-      "type": "routeSelect",
-      "prompt": "어떤 출연자로 입장할까요?",
-      "next": "INTRO_SEQ"
-    },
-    "INTRO_SEQ": {
-      "type": "introSequence",
-      "order": [
-        "targets",
-        "rivals"
-      ],
-      "headers": {
-        "targets": {
-          "speaker": "narrator",
-          "text": "겨울 바닷가 작은 숙소. 출연자들이 하나둘 도착한다."
-        },
-        "rivals": {
-          "speaker": "narrator",
-          "text": "그리고… 나와 같은 자리를 노리는 사람들."
-        }
-      },
-      "next": "FIRST_VOTE"
-    },
-    "FIRST_VOTE": {
-      "type": "pickCast",
-      "from": "targets",
-      "prompt": "첫인상 선택. 가장 마음이 가는 사람은?",
-      "saveAs": "firstPick",
-      "effects": {
-        "ifPartner": {
-          "affection": 15
-        }
-      },
-      "after": [
-        {
-          "speaker": "narrator",
-          "text": "{rival.name} 님도 {partner.name} 님을 골랐습니다."
-        },
-        {
-          "speaker": "narrator",
-          "text": "그리고 제작진 랜덤 데이트권의 주인공은… {partner.name}."
-        }
-      ],
-      "nextFromRoute": "firstNode"
-    },
-    "W1_FIRST_TALK": {
-      "video": "W1_FIRST_TALK.mp4",
-      "poster": "W1_FIRST_TALK.jpg",
-      "loop": true,
-      "lines": [
-        {
-          "speaker": "W1",
-          "text": "다들 아직 정신없네요. 좀 어색하다, 그쵸?"
-        },
-        {
-          "speaker": "W1",
-          "text": "근데… 여기는 왜 나오셨어요?"
-        }
-      ],
-      "choice": {
-        "id": "C1",
-        "options": [
-          {
-            "label": "솔직히… 진짜 내 사람 한 명 만나고 싶어서요.",
-            "effects": {
-              "affection": 20
-            },
-            "next": "W1_REACT_GOOD"
-          },
-          {
-            "label": "친구가 등 떠밀어서요. 그냥 재밌을 것 같아서?",
-            "effects": {
-              "affection": 10
-            },
-            "next": "W1_REACT_SOSO"
-          }
-        ]
-      }
-    },
-    "W1_REACT_GOOD": {
-      "video": "W1_REACT_GOOD.mp4",
-      "poster": "W1_REACT_GOOD.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "W1",
-          "text": "와, 첫 질문에 그렇게 솔직한 사람 처음 봐요."
-        },
-        {
-          "speaker": "W1",
-          "text": "저도요. 사실 저도 그래서 왔어요."
-        }
-      ],
-      "next": "W1_DATE"
-    },
-    "W1_REACT_SOSO": {
-      "video": "W1_REACT_SOSO.mp4",
-      "poster": "W1_REACT_SOSO.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "W1",
-          "text": "아… 그렇구나. 재밌으면 좋죠."
-        },
-        {
-          "speaker": "W1",
-          "text": "…저는 좀 진지하게 왔는데.",
-          "style": "whisper"
-        }
-      ],
-      "next": "W1_DATE"
-    },
-    "W1_DATE": {
-      "video": "W1_DATE.mp4",
-      "poster": "W1_DATE.jpg",
-      "loop": true,
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "1:1 데이트. 지영이 고른 곳은 바닷가 작은 카페였다."
-        },
-        {
-          "speaker": "W1",
-          "text": "여기 라떼 진짜 맛있대요. 겨울 바다 보면서 마시고 싶었어요."
-        },
-        {
-          "speaker": "W1",
-          "text": "근데 궁금한 거 있어요. 저는… 어떤 사람으로 보여요?"
-        }
-      ],
-      "choice": {
-        "id": "C2",
-        "options": [
-          {
-            "label": "아까 짐 들 때 혼자 괜찮다고 하던 거요. 남한테 기대는 거 잘 못하는 사람 같아요.",
-            "effects": {
-              "affection": 20
-            },
-            "next": "W1_INTERVIEW"
-          },
-          {
-            "label": "예쁘고 인기 많을 것 같은 사람이요.",
-            "effects": {
-              "affection": 5
-            },
-            "next": "W1_INTERVIEW"
-          }
-        ]
-      }
-    },
-    "W1_INTERVIEW": {
-      "video": "W1_INTERVIEW.mp4",
-      "poster": "W1_INTERVIEW.jpg",
-      "loop": true,
-      "variants": [
-        {
-          "when": {
-            "affection": {
-              "gte": 85
-            }
-          },
-          "lines": [
-            {
-              "speaker": "W1",
-              "text": "오늘 데이트요? …솔직히 좀 설렜어요."
-            },
-            {
-              "speaker": "W1",
-              "text": "제가 말 안 한 걸 알아봐 준 사람은 처음이었거든요."
-            },
-            {
-              "speaker": "W1",
-              "text": "내일도… 같이 얘기하고 싶어요.",
-              "lock": "peek_heart"
-            }
-          ]
-        },
-        {
-          "when": "else",
-          "lines": [
-            {
-              "speaker": "W1",
-              "text": "좋은 분이에요. 대화도 편하고."
-            },
-            {
-              "speaker": "W1",
-              "text": "민수 씨도 계속 말 걸어 주고요."
-            },
-            {
-              "speaker": "W1",
-              "text": "근데 아직은… 저를 진짜 궁금해하는지 모르겠어요.",
-              "lock": "peek_heart"
-            }
-          ]
-        }
-      ],
-      "next": "W1_FINAL"
-    },
-    "W1_FINAL": {
-      "type": "branch",
-      "rules": [
-        {
-          "when": {
-            "affection": {
-              "gte": 85
-            }
-          },
-          "next": "W1_END_HAPPY"
-        },
-        {
-          "when": "else",
-          "next": "W1_END_SAD"
-        }
-      ]
-    },
-    "W1_END_HAPPY": {
-      "video": "W1_END_HAPPY.mp4",
-      "poster": "W1_END_HAPPY.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "마지막 밤. 최종 선택의 시간."
-        },
-        {
-          "speaker": "W1",
-          "text": "저… 고민 안 했어요."
-        },
-        {
-          "speaker": "W1",
-          "text": "당신이요."
-        }
-      ],
-      "ending": {
-        "id": "W1_happy",
-        "title": "HAPPY END",
-        "unlockHidden": {
-          "affection": {
-            "gte": 100
-          }
-        }
-      }
-    },
-    "W1_END_SAD": {
-      "video": "W1_END_SAD.mp4",
-      "poster": "W1_END_SAD.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "마지막 밤. 최종 선택의 시간."
-        },
-        {
-          "speaker": "W1",
-          "text": "고마웠어요. 진짜로."
-        },
-        {
-          "speaker": "W1",
-          "text": "근데 저는… 저를 먼저 봐 주는 사람을 기다릴래요."
-        },
-        {
-          "speaker": "narrator",
-          "text": "지영은 민수 쪽으로 걸어갔다."
-        }
-      ],
-      "ending": {
-        "id": "W1_missed",
-        "title": "엇갈린 엔딩",
-        "retry": true
-      }
-    },
-    "M1_FIRST_TALK": {
-      "video": "M1_FIRST_TALK.mp4",
-      "poster": "M1_FIRST_TALK.jpg",
-      "loop": true,
-      "lines": [
-        {
-          "speaker": "M1",
-          "text": "아까 빵 진짜 드셔 보셨어요? 솔직하게 말해 줘요."
-        },
-        {
-          "speaker": "M1",
-          "text": "근데… 여기는 왜 나오셨어요?"
-        }
-      ],
-      "choice": {
-        "id": "C1",
-        "options": [
-          {
-            "label": "솔직히… 진짜 내 사람 한 명 만나고 싶어서요.",
-            "effects": {
-              "affection": 20
-            },
-            "next": "M1_REACT_GOOD"
-          },
-          {
-            "label": "친구가 등 떠밀어서요. 그냥 재밌을 것 같아서?",
-            "effects": {
-              "affection": 10
-            },
-            "next": "M1_REACT_SOSO"
-          }
-        ]
-      }
-    },
-    "M1_REACT_GOOD": {
-      "video": "M1_REACT_GOOD.mp4",
-      "poster": "M1_REACT_GOOD.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "M1",
-          "text": "와… 저 지금 빵 자르다 손 벨 뻔했어요."
-        },
-        {
-          "speaker": "M1",
-          "text": "저도 그래요. 가게만 지키다 보니까 이런 용기가 필요했어요."
-        }
-      ],
-      "next": "M1_DATE"
-    },
-    "M1_REACT_SOSO": {
-      "video": "M1_REACT_SOSO.mp4",
-      "poster": "M1_REACT_SOSO.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "M1",
-          "text": "하하, 그럴 수 있죠. 재밌게 지내다 가요."
-        },
-        {
-          "speaker": "M1",
-          "text": "…저는 좀 많이 고민하고 왔는데.",
-          "style": "whisper"
-        }
-      ],
-      "next": "M1_DATE"
-    },
-    "M1_DATE": {
-      "video": "M1_DATE.mp4",
-      "poster": "M1_DATE.jpg",
-      "loop": true,
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "1:1 데이트. 성훈이 데려간 곳은 바닷가 붕어빵 포장마차였다."
-        },
-        {
-          "speaker": "M1",
-          "text": "이건 제가 만든 건 아닌데, 겨울엔 이게 최고예요."
-        },
-        {
-          "speaker": "M1",
-          "text": "궁금한 거 있어요. 저는… 어떤 사람으로 보여요?"
-        }
-      ],
-      "choice": {
-        "id": "C2",
-        "options": [
-          {
-            "label": "아까 다른 사람들 커피 먼저 다 챙겨 주던 거요. 정작 본인 건 다 식었던데요.",
-            "effects": {
-              "affection": 20
-            },
-            "next": "M1_INTERVIEW"
-          },
-          {
-            "label": "잘생기고 인기 많을 것 같은 사람이요.",
-            "effects": {
-              "affection": 5
-            },
-            "next": "M1_INTERVIEW"
-          }
-        ]
-      }
-    },
-    "M1_INTERVIEW": {
-      "video": "M1_INTERVIEW.mp4",
-      "poster": "M1_INTERVIEW.jpg",
-      "loop": true,
-      "variants": [
-        {
-          "when": {
-            "affection": {
-              "gte": 85
-            }
-          },
-          "lines": [
-            {
-              "speaker": "M1",
-              "text": "제 커피 식은 거 본 사람이 있더라고요."
-            },
-            {
-              "speaker": "M1",
-              "text": "그런 걸 봐 주는 사람… 처음이었어요."
-            },
-            {
-              "speaker": "M1",
-              "text": "내일은 제가 먼저 말 걸어 보려고요.",
-              "lock": "peek_heart"
-            }
-          ]
-        },
-        {
-          "when": "else",
-          "lines": [
-            {
-              "speaker": "M1",
-              "text": "편하고 좋은 분이에요."
-            },
-            {
-              "speaker": "M1",
-              "text": "민정 씨랑도 얘기가 잘 통하고요."
-            },
-            {
-              "speaker": "M1",
-              "text": "근데… 제 얘기를 더 듣고 싶어 하는지는 잘 모르겠어요.",
-              "lock": "peek_heart"
-            }
-          ]
-        }
-      ],
-      "next": "M1_FINAL"
-    },
-    "M1_FINAL": {
-      "type": "branch",
-      "rules": [
-        {
-          "when": {
-            "affection": {
-              "gte": 85
-            }
-          },
-          "next": "M1_END_HAPPY"
-        },
-        {
-          "when": "else",
-          "next": "M1_END_SAD"
-        }
-      ]
-    },
-    "M1_END_HAPPY": {
-      "video": "M1_END_HAPPY.mp4",
-      "poster": "M1_END_HAPPY.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "마지막 밤. 최종 선택의 시간."
-        },
-        {
-          "speaker": "M1",
-          "text": "저 원래 이런 거 못 하는데요."
-        },
-        {
-          "speaker": "M1",
-          "text": "당신 주려고 아침에 하나 구웠어요. …같이 가요."
-        }
-      ],
-      "ending": {
-        "id": "M1_happy",
-        "title": "HAPPY END",
-        "unlockHidden": {
-          "affection": {
-            "gte": 100
-          }
-        }
-      }
-    },
-    "M1_END_SAD": {
-      "video": "M1_END_SAD.mp4",
-      "poster": "M1_END_SAD.jpg",
-      "loop": false,
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "마지막 밤. 최종 선택의 시간."
-        },
-        {
-          "speaker": "M1",
-          "text": "같이 있어서 즐거웠어요. 진짜로."
-        },
-        {
-          "speaker": "M1",
-          "text": "근데 저는… 저를 먼저 알아봐 주는 사람이랑 가고 싶어요."
-        },
-        {
-          "speaker": "narrator",
-          "text": "성훈은 민정 쪽으로 걸어갔다."
-        }
-      ],
-      "ending": {
-        "id": "M1_missed",
-        "title": "엇갈린 엔딩",
-        "retry": true
-      }
-    }
+  "W4": {
+   "name": "은지",
+   "age": 33,
+   "job": "회계사",
+   "gender": "F",
+   "color": "#C9A27E",
+   "intro": "I_W4.mp4",
+   "poster": "I_W4.jpg",
+   "introLine": "은지예요. …다들 첫인상이 재밌네요."
   },
-  "products": {
-    "peek_heart": {
-      "name": "속마음 엿보기",
-      "currency": "XTR",
-      "price": 15,
-      "enabled": false
-    },
-    "hidden_ending": {
-      "name": "히든 엔딩",
-      "currency": "XTR",
-      "price": 50,
-      "enabled": false
-    }
+  "M1": {
+   "name": "성훈",
+   "age": 31,
+   "job": "동네 빵집 사장",
+   "gender": "M",
+   "color": "#7C9CC9",
+   "intro": "I_M1.mp4",
+   "poster": "I_M1.jpg",
+   "introLine": "아, 빵 좀 구워 왔는데… 드실래요? 성훈이에요."
+  },
+  "M2": {
+   "name": "민수",
+   "age": 29,
+   "job": "소방관",
+   "gender": "M",
+   "color": "#E07A5F",
+   "intro": "I_M2.mp4",
+   "poster": "I_M2.jpg",
+   "introLine": "민수입니다! 짐 무거운 거 있으면 저 부르세요."
+  },
+  "M3": {
+   "name": "현우",
+   "age": 32,
+   "job": "건축가",
+   "gender": "M",
+   "color": "#8D99AE",
+   "intro": "I_M3.mp4",
+   "poster": "I_M3.jpg",
+   "introLine": "현우예요. 반갑습니다."
+  },
+  "M4": {
+   "name": "정호",
+   "age": 28,
+   "job": "게임 개발자",
+   "gender": "M",
+   "color": "#81B29A",
+   "intro": "I_M4.mp4",
+   "poster": "I_M4.jpg",
+   "introLine": "정호예요! 저 이런 데 처음이라 완전 떨려요, 진짜로."
+  },
+  "narrator": {
+   "name": "",
+   "color": "#FFFFFF"
   }
+ },
+ "routes": {
+  "M": {
+   "label": "남자 출연자로 입장",
+   "targets": [
+    "W1",
+    "W2",
+    "W3",
+    "W4"
+   ],
+   "rivals": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "partner": "W1",
+   "rival": "M2",
+   "firstNode": "W1_FIRST_TALK",
+   "available": true,
+   "partners": {
+    "W1": "M2",
+    "W2": "M3",
+    "W3": "M4",
+    "W4": "M2"
+   }
+  },
+  "F": {
+   "label": "여자 출연자로 입장",
+   "targets": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "rivals": [
+    "W2",
+    "W3",
+    "W4"
+   ],
+   "partner": "M1",
+   "rival": "W2",
+   "firstNode": "M1_FIRST_TALK",
+   "available": true,
+   "partners": {
+    "M1": "W2",
+    "M2": "W3",
+    "M3": "W4",
+    "M4": "W2"
+   }
+  }
+ },
+ "nodes": {
+  "GENDER_SELECT": {
+   "type": "routeSelect",
+   "prompt": "어떤 출연자로 입장할까요?",
+   "next": "INTRO_SEQ"
+  },
+  "INTRO_SEQ": {
+   "type": "introSequence",
+   "order": [
+    "targets",
+    "rivals"
+   ],
+   "headers": {
+    "targets": {
+     "speaker": "narrator",
+     "text": "겨울 바닷가 작은 숙소. 출연자들이 하나둘 도착한다."
+    },
+    "rivals": {
+     "speaker": "narrator",
+     "text": "그리고… 나와 같은 자리를 노리는 사람들."
+    }
+   },
+   "next": "FIRST_VOTE"
+  },
+  "FIRST_VOTE": {
+   "type": "pickCast",
+   "from": "targets",
+   "prompt": "첫인상 선택. 가장 마음이 가는 사람은?",
+   "saveAs": "firstPick",
+   "effects": {
+    "ifPartner": {
+     "affection": 15
+    }
+   },
+   "after": [
+    {
+     "speaker": "narrator",
+     "text": "{rival.name} 님도 {partner.name} 님을 골랐습니다."
+    },
+    {
+     "speaker": "narrator",
+     "text": "그리고 제작진 랜덤 데이트권의 주인공은… {partner.name}."
+    }
+   ],
+   "nextFromRoute": "firstNode"
+  },
+  "W1_FIRST_TALK": {
+   "video": "W1_FIRST_TALK.mp4",
+   "poster": "W1_FIRST_TALK.jpg",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "W1",
+     "text": "다들 아직 정신없네요. 좀 어색하다, 그쵸?"
+    },
+    {
+     "speaker": "W1",
+     "text": "근데… 여기는 왜 나오셨어요?"
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "솔직히… 진짜 내 사람 한 명 만나고 싶어서요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W1_REACT_GOOD"
+     },
+     {
+      "label": "친구가 등 떠밀어서요. 그냥 재밌을 것 같아서?",
+      "effects": {
+       "affection": 10
+      },
+      "next": "W1_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "W1_REACT_GOOD": {
+   "video": "W1_REACT_GOOD.mp4",
+   "poster": "W1_REACT_GOOD.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W1",
+     "text": "와, 첫 질문에 그렇게 솔직한 사람 처음 봐요."
+    },
+    {
+     "speaker": "W1",
+     "text": "저도요. 사실 저도 그래서 왔어요."
+    }
+   ],
+   "next": "W1_DATE"
+  },
+  "W1_REACT_SOSO": {
+   "video": "W1_REACT_SOSO.mp4",
+   "poster": "W1_REACT_SOSO.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W1",
+     "text": "아… 그렇구나. 재밌으면 좋죠."
+    },
+    {
+     "speaker": "W1",
+     "text": "…저는 좀 진지하게 왔는데.",
+     "style": "whisper"
+    }
+   ],
+   "next": "W1_DATE"
+  },
+  "W1_DATE": {
+   "video": "W1_DATE.mp4",
+   "poster": "W1_DATE.jpg",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 지영이 고른 곳은 바닷가 작은 카페였다."
+    },
+    {
+     "speaker": "W1",
+     "text": "여기 라떼 진짜 맛있대요. 겨울 바다 보면서 마시고 싶었어요."
+    },
+    {
+     "speaker": "W1",
+     "text": "근데 궁금한 거 있어요. 저는… 어떤 사람으로 보여요?"
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "아까 짐 들 때 혼자 괜찮다고 하던 거요. 남한테 기대는 거 잘 못하는 사람 같아요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W1_INTERVIEW"
+     },
+     {
+      "label": "예쁘고 인기 많을 것 같은 사람이요.",
+      "effects": {
+       "affection": 5
+      },
+      "next": "W1_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "W1_INTERVIEW": {
+   "video": "W1_INTERVIEW.mp4",
+   "poster": "W1_INTERVIEW.jpg",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "W1",
+       "text": "오늘 데이트요? …솔직히 좀 설렜어요."
+      },
+      {
+       "speaker": "W1",
+       "text": "제가 말 안 한 걸 알아봐 준 사람은 처음이었거든요."
+      },
+      {
+       "speaker": "W1",
+       "text": "내일도… 같이 얘기하고 싶어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "W1",
+       "text": "좋은 분이에요. 대화도 편하고."
+      },
+      {
+       "speaker": "W1",
+       "text": "민수 씨도 계속 말 걸어 주고요."
+      },
+      {
+       "speaker": "W1",
+       "text": "근데 아직은… 저를 진짜 궁금해하는지 모르겠어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "W1_FINAL"
+  },
+  "W1_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "W1_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "W1_END_SAD"
+    }
+   ]
+  },
+  "W1_END_HAPPY": {
+   "video": "W1_END_HAPPY.mp4",
+   "poster": "W1_END_HAPPY.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W1",
+     "text": "저… 고민 안 했어요."
+    },
+    {
+     "speaker": "W1",
+     "text": "당신이요."
+    }
+   ],
+   "ending": {
+    "id": "W1_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "W1_END_SAD": {
+   "video": "W1_END_SAD.mp4",
+   "poster": "W1_END_SAD.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W1",
+     "text": "고마웠어요. 진짜로."
+    },
+    {
+     "speaker": "W1",
+     "text": "근데 저는… 저를 먼저 봐 주는 사람을 기다릴래요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "지영은 민수 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "W1_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "M1_FIRST_TALK": {
+   "video": "M1_FIRST_TALK.mp4",
+   "poster": "M1_FIRST_TALK.jpg",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "M1",
+     "text": "아까 빵 진짜 드셔 보셨어요? 솔직하게 말해 줘요."
+    },
+    {
+     "speaker": "M1",
+     "text": "근데… 여기는 왜 나오셨어요?"
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "솔직히… 진짜 내 사람 한 명 만나고 싶어서요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M1_REACT_GOOD"
+     },
+     {
+      "label": "친구가 등 떠밀어서요. 그냥 재밌을 것 같아서?",
+      "effects": {
+       "affection": 10
+      },
+      "next": "M1_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "M1_REACT_GOOD": {
+   "video": "M1_REACT_GOOD.mp4",
+   "poster": "M1_REACT_GOOD.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M1",
+     "text": "와… 저 지금 빵 자르다 손 벨 뻔했어요."
+    },
+    {
+     "speaker": "M1",
+     "text": "저도 그래요. 가게만 지키다 보니까 이런 용기가 필요했어요."
+    }
+   ],
+   "next": "M1_DATE"
+  },
+  "M1_REACT_SOSO": {
+   "video": "M1_REACT_SOSO.mp4",
+   "poster": "M1_REACT_SOSO.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M1",
+     "text": "하하, 그럴 수 있죠. 재밌게 지내다 가요."
+    },
+    {
+     "speaker": "M1",
+     "text": "…저는 좀 많이 고민하고 왔는데.",
+     "style": "whisper"
+    }
+   ],
+   "next": "M1_DATE"
+  },
+  "M1_DATE": {
+   "video": "M1_DATE.mp4",
+   "poster": "M1_DATE.jpg",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 성훈이 데려간 곳은 바닷가 붕어빵 포장마차였다."
+    },
+    {
+     "speaker": "M1",
+     "text": "이건 제가 만든 건 아닌데, 겨울엔 이게 최고예요."
+    },
+    {
+     "speaker": "M1",
+     "text": "궁금한 거 있어요. 저는… 어떤 사람으로 보여요?"
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "아까 다른 사람들 커피 먼저 다 챙겨 주던 거요. 정작 본인 건 다 식었던데요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M1_INTERVIEW"
+     },
+     {
+      "label": "잘생기고 인기 많을 것 같은 사람이요.",
+      "effects": {
+       "affection": 5
+      },
+      "next": "M1_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "M1_INTERVIEW": {
+   "video": "M1_INTERVIEW.mp4",
+   "poster": "M1_INTERVIEW.jpg",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "M1",
+       "text": "제 커피 식은 거 본 사람이 있더라고요."
+      },
+      {
+       "speaker": "M1",
+       "text": "그런 걸 봐 주는 사람… 처음이었어요."
+      },
+      {
+       "speaker": "M1",
+       "text": "내일은 제가 먼저 말 걸어 보려고요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "M1",
+       "text": "편하고 좋은 분이에요."
+      },
+      {
+       "speaker": "M1",
+       "text": "민정 씨랑도 얘기가 잘 통하고요."
+      },
+      {
+       "speaker": "M1",
+       "text": "근데… 제 얘기를 더 듣고 싶어 하는지는 잘 모르겠어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "M1_FINAL"
+  },
+  "M1_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "M1_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "M1_END_SAD"
+    }
+   ]
+  },
+  "M1_END_HAPPY": {
+   "video": "M1_END_HAPPY.mp4",
+   "poster": "M1_END_HAPPY.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M1",
+     "text": "저 원래 이런 거 못 하는데요."
+    },
+    {
+     "speaker": "M1",
+     "text": "당신 주려고 아침에 하나 구웠어요. …같이 가요."
+    }
+   ],
+   "ending": {
+    "id": "M1_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "M1_END_SAD": {
+   "video": "M1_END_SAD.mp4",
+   "poster": "M1_END_SAD.jpg",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M1",
+     "text": "같이 있어서 즐거웠어요. 진짜로."
+    },
+    {
+     "speaker": "M1",
+     "text": "근데 저는… 저를 먼저 알아봐 주는 사람이랑 가고 싶어요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "성훈은 민정 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "M1_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "W2_FIRST_TALK": {
+   "video": "W2_FIRST_TALK.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "W2",
+     "text": "차 마실래요? 야간 근무 끝나면 이거 없으면 못 살아요."
+    },
+    {
+     "speaker": "W2",
+     "text": "근데 저 고른 거, 진심이에요? 아니면 그냥 무난해 보여서?"
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "진심이에요. 돌려 말하는 거 싫다고 해서 저도 그냥 말할게요. 끌렸어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W2_REACT_GOOD"
+     },
+     {
+      "label": "음… 다들 좋아 보여서 고민하다가요.",
+      "effects": {
+       "affection": 10
+      },
+      "next": "W2_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "W2_REACT_GOOD": {
+   "video": "W2_REACT_GOOD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W2",
+     "text": "…와. 직진이네요."
+    },
+    {
+     "speaker": "W2",
+     "text": "좋아요. 그런 사람이 편해요. 머리 안 굴려도 되니까."
+    }
+   ],
+   "next": "W2_DATE"
+  },
+  "W2_REACT_SOSO": {
+   "video": "W2_REACT_SOSO.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W2",
+     "text": "아, 네. 솔직해서 좋네요."
+    },
+    {
+     "speaker": "W2",
+     "text": "…고민하다 고른 거면, 아직 모르는 거네.",
+     "style": "whisper"
+    }
+   ],
+   "next": "W2_DATE"
+  },
+  "W2_DATE": {
+   "video": "W2_DATE.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 민정이 고른 시간은 해 뜨기 전, 등대가 보이는 방파제였다."
+    },
+    {
+     "speaker": "W2",
+     "text": "이 시간 좋아해요. 퇴근길에 보던 하늘이랑 비슷해서."
+    },
+    {
+     "speaker": "W2",
+     "text": "저… 좀 세 보이죠? 다들 그러던데."
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "세 보이는 게 아니라, 오래 버텨 온 사람처럼 보여요. 오늘은 제가 챙길게요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W2_INTERVIEW"
+     },
+     {
+      "label": "아니요! 완전 여리여리해 보여요.",
+      "effects": {
+       "affection": 5
+      },
+      "next": "W2_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "W2_INTERVIEW": {
+   "video": "W2_INTERVIEW.mp4",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "W2",
+       "text": "버텨 온 사람 같대요. 그 말 듣고 좀… 울컥했어요."
+      },
+      {
+       "speaker": "W2",
+       "text": "맨날 남만 챙기다가 챙김 받으니까 이상하더라고요."
+      },
+      {
+       "speaker": "W2",
+       "text": "내일 아침엔 제가 차 타 줄 거예요. 그 사람 거.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "W2",
+       "text": "괜찮은 사람이에요. 예의 바르고."
+      },
+      {
+       "speaker": "W2",
+       "text": "현우 씨는 말은 없는데 제 근무표를 물어보더라고요."
+      },
+      {
+       "speaker": "W2",
+       "text": "…저는 저를 정확히 봐 주는 사람이 좋아요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "W2_FINAL"
+  },
+  "W2_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "W2_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "W2_END_SAD"
+    }
+   ]
+  },
+  "W2_END_HAPPY": {
+   "video": "W2_END_HAPPY.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W2",
+     "text": "저 돌려 말 못 한다고 했죠."
+    },
+    {
+     "speaker": "W2",
+     "text": "당신이에요. 고민 안 했어요."
+    }
+   ],
+   "ending": {
+    "id": "W2_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "W2_END_SAD": {
+   "video": "W2_END_SAD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W2",
+     "text": "고마웠어요. 진심으로."
+    },
+    {
+     "speaker": "W2",
+     "text": "근데 저는 지금 제 마음이 더 확실한 쪽으로 갈래요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민정은 현우 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "W2_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "W3_FIRST_TALK": {
+   "video": "W3_FIRST_TALK.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "W3",
+     "text": "아 잠깐만요, 하루라도 스트레칭 안 하면 몸이 난리 나서요!"
+    },
+    {
+     "speaker": "W3",
+     "text": "근데요, 저 첫인상 어땠어요? 솔직하게!"
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "밝은데, 웃을 때 잠깐씩 딴생각하는 것 같았어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W3_REACT_GOOD"
+     },
+     {
+      "label": "엄청 밝고 에너지 넘쳐 보였어요!",
+      "effects": {
+       "affection": 10
+      },
+      "next": "W3_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "W3_REACT_GOOD": {
+   "video": "W3_REACT_GOOD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W3",
+     "text": "헉… 들켰다."
+    },
+    {
+     "speaker": "W3",
+     "text": "다들 밝다고만 하거든요. 그걸 알아본 사람은 처음이에요."
+    }
+   ],
+   "next": "W3_DATE"
+  },
+  "W3_REACT_SOSO": {
+   "video": "W3_REACT_SOSO.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W3",
+     "text": "헤헤, 맞아요! 저 에너지 담당!"
+    },
+    {
+     "speaker": "W3",
+     "text": "…다들 그것만 보더라.",
+     "style": "whisper"
+    }
+   ],
+   "next": "W3_DATE"
+  },
+  "W3_DATE": {
+   "video": "W3_DATE.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 수아가 데려간 곳은 해가 뜨는 아침 바다였다."
+    },
+    {
+     "speaker": "W3",
+     "text": "일출 보면서 숨 쉬면 진짜 다 괜찮아져요. 해 봐요, 하나 둘!"
+    },
+    {
+     "speaker": "W3",
+     "text": "저 꿈 얘기해도 돼요? 웃지 마요. 제 스튜디오 차리는 거예요."
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "웃긴 왜 웃어요. 어디에 차리고 싶은데요? 자세히 듣고 싶어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W3_INTERVIEW"
+     },
+     {
+      "label": "에이, 그냥 지금처럼 즐겁게 사는 게 최고죠!",
+      "effects": {
+       "affection": 5
+      },
+      "next": "W3_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "W3_INTERVIEW": {
+   "video": "W3_INTERVIEW.mp4",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "W3",
+       "text": "제 꿈 얘기를 끝까지 들어 준 사람이 있었어요."
+      },
+      {
+       "speaker": "W3",
+       "text": "질문까지 했어요. 창문은 어느 쪽이냐고. 웃기죠."
+      },
+      {
+       "speaker": "W3",
+       "text": "…저 오늘 하나도 안 지쳤어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "W3",
+       "text": "재밌는 분이에요! 같이 있으면 신나요."
+      },
+      {
+       "speaker": "W3",
+       "text": "정호 씨는 제 얘기 들으면서 메모까지 하더라고요. 귀엽게."
+      },
+      {
+       "speaker": "W3",
+       "text": "근데 아직은… 저를 진지하게 보는지 모르겠어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "W3_FINAL"
+  },
+  "W3_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "W3_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "W3_END_SAD"
+    }
+   ]
+  },
+  "W3_END_HAPPY": {
+   "video": "W3_END_HAPPY.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W3",
+     "text": "저 원래 웃으면서 다 넘기는데요."
+    },
+    {
+     "speaker": "W3",
+     "text": "이건 진지하게 말할게요. 당신이요!"
+    }
+   ],
+   "ending": {
+    "id": "W3_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "W3_END_SAD": {
+   "video": "W3_END_SAD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W3",
+     "text": "같이 있어서 진짜 즐거웠어요!"
+    },
+    {
+     "speaker": "W3",
+     "text": "근데 저는 제 꿈까지 같이 봐 주는 사람이랑 갈래요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "수아는 정호 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "W3_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "W4_FIRST_TALK": {
+   "video": "W4_FIRST_TALK.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "W4",
+     "text": "저 고른 거 의외네요. 다들 제가 무섭다던데."
+    },
+    {
+     "speaker": "W4",
+     "text": "이유가 뭐예요? 대충 말하면 티 나요."
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "다들 떠들 때 혼자 사람들 표정 보고 있던 거요. 뭘 보는지 궁금했어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W4_REACT_GOOD"
+     },
+     {
+      "label": "차분해 보여서요. 같이 있으면 편할 것 같아서.",
+      "effects": {
+       "affection": 10
+      },
+      "next": "W4_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "W4_REACT_GOOD": {
+   "video": "W4_REACT_GOOD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W4",
+     "text": "…관찰하는 사람을 관찰했다는 거네요."
+    },
+    {
+     "speaker": "W4",
+     "text": "재밌네. 계산에 없던 답이에요."
+    }
+   ],
+   "next": "W4_DATE"
+  },
+  "W4_REACT_SOSO": {
+   "video": "W4_REACT_SOSO.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "W4",
+     "text": "편하다. 네, 많이 듣는 말이에요."
+    },
+    {
+     "speaker": "W4",
+     "text": "…편한 거랑 궁금한 건 다른데.",
+     "style": "whisper"
+    }
+   ],
+   "next": "W4_DATE"
+  },
+  "W4_DATE": {
+   "video": "W4_DATE.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 은지가 고른 곳은 별이 잘 보이는 숙소 옥상이었다."
+    },
+    {
+     "speaker": "W4",
+     "text": "숫자는 거짓말을 안 해서 좋아요. 사람은 하고."
+    },
+    {
+     "speaker": "W4",
+     "text": "물어볼게요. 연애할 때 이것저것 따지는 사람, 별로죠?"
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "따져 보고도 남는 사람이면 그게 진짜잖아요. 천천히 따져요. 기다릴게요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "W4_INTERVIEW"
+     },
+     {
+      "label": "에이, 연애는 계산 없이 하는 거죠!",
+      "effects": {
+       "affection": 5
+      },
+      "next": "W4_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "W4_INTERVIEW": {
+   "video": "W4_INTERVIEW.mp4",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "W4",
+       "text": "기다린대요. 계산하는 저를."
+      },
+      {
+       "speaker": "W4",
+       "text": "그 말에… 계산이 좀 틀어졌어요."
+      },
+      {
+       "speaker": "W4",
+       "text": "이상하게 기분 나쁘지 않아요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "W4",
+       "text": "좋은 분이에요. 성실하고."
+      },
+      {
+       "speaker": "W4",
+       "text": "민수 씨는 제 짐을 묻지도 않고 들어 주더라고요."
+      },
+      {
+       "speaker": "W4",
+       "text": "근데 아직… 저를 궁금해하는 눈빛은 못 봤어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "W4_FINAL"
+  },
+  "W4_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "W4_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "W4_END_SAD"
+    }
+   ]
+  },
+  "W4_END_HAPPY": {
+   "video": "W4_END_HAPPY.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W4",
+     "text": "몇 번을 다시 계산해 봤어요."
+    },
+    {
+     "speaker": "W4",
+     "text": "답은 계속 당신이었어요."
+    }
+   ],
+   "ending": {
+    "id": "W4_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "W4_END_SAD": {
+   "video": "W4_END_SAD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "W4",
+     "text": "고마웠어요. 생각보다 즐거웠어요."
+    },
+    {
+     "speaker": "W4",
+     "text": "그래도 저는 제 계산을 믿어 볼게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "은지는 민수 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "W4_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "M2_FIRST_TALK": {
+   "video": "M2_FIRST_TALK.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "M2",
+     "text": "아, 잠깐만요! 장작 이것만 옮기고요. 오늘 밤 모닥불 피운대요!"
+    },
+    {
+     "speaker": "M2",
+     "text": "근데 진짜 저 골랐어요? 와… 왜요?"
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "다른 사람 짐 다 들어 주고, 본인 가방은 맨 마지막에 챙기던 거 봤어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M2_REACT_GOOD"
+     },
+     {
+      "label": "든든해 보여서요. 소방관이라면서요!",
+      "effects": {
+       "affection": 10
+      },
+      "next": "M2_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "M2_REACT_GOOD": {
+   "video": "M2_REACT_GOOD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M2",
+     "text": "…그걸 봤어요?"
+    },
+    {
+     "speaker": "M2",
+     "text": "아 이거 좀 부끄럽네. 그런 거 본 사람은 처음이에요."
+    }
+   ],
+   "next": "M2_DATE"
+  },
+  "M2_REACT_SOSO": {
+   "video": "M2_REACT_SOSO.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M2",
+     "text": "하하, 네! 든든한 건 자신 있어요!"
+    },
+    {
+     "speaker": "M2",
+     "text": "…다들 그 얘기만 하네.",
+     "style": "whisper"
+    }
+   ],
+   "next": "M2_DATE"
+  },
+  "M2_DATE": {
+   "video": "M2_DATE.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 민수가 준비한 건 해변의 작은 모닥불이었다."
+    },
+    {
+     "speaker": "M2",
+     "text": "불은 무섭게 보면 무섭고, 이렇게 보면 따뜻해요."
+    },
+    {
+     "speaker": "M2",
+     "text": "근데 제 일 얘기하면 다들 걱정부터 해요. 그래서 연애가 잘 안 되더라고요."
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "걱정 안 할 순 없죠. 대신 무사히 퇴근하면 제일 먼저 연락해 줘요. 그거면 돼요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M2_INTERVIEW"
+     },
+     {
+      "label": "솔직히 저도 그런 건 좀 무서울 것 같아요…",
+      "effects": {
+       "affection": 5
+      },
+      "next": "M2_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "M2_INTERVIEW": {
+   "video": "M2_INTERVIEW.mp4",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "M2",
+       "text": "무사히 퇴근하면 연락하래요."
+      },
+      {
+       "speaker": "M2",
+       "text": "그 말이 이상하게 계속 생각나요."
+      },
+      {
+       "speaker": "M2",
+       "text": "그 연락, 진짜 해 보고 싶어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "M2",
+       "text": "좋은 분이에요. 같이 있으면 편하고."
+      },
+      {
+       "speaker": "M2",
+       "text": "수아 씨는 제 일을 멋있다고 해 줘서 고마웠고요."
+      },
+      {
+       "speaker": "M2",
+       "text": "근데 아직은… 제 진짜 얘기를 할 수 있을지 모르겠어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "M2_FINAL"
+  },
+  "M2_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "M2_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "M2_END_SAD"
+    }
+   ]
+  },
+  "M2_END_HAPPY": {
+   "video": "M2_END_HAPPY.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M2",
+     "text": "저 불 끄는 건 자신 있는데요."
+    },
+    {
+     "speaker": "M2",
+     "text": "이 마음은 못 끄겠어요. 당신이요."
+    }
+   ],
+   "ending": {
+    "id": "M2_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "M2_END_SAD": {
+   "video": "M2_END_SAD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M2",
+     "text": "같이 있어서 진짜 좋았어요."
+    },
+    {
+     "speaker": "M2",
+     "text": "근데 저는 제 일까지 웃으면서 받아 주는 사람이랑 갈래요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "민수는 수아 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "M2_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "M3_FIRST_TALK": {
+   "video": "M3_FIRST_TALK.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "M3",
+     "text": "…아, 오셨어요. 말 잘 못해서, 재미없을 수도 있어요."
+    },
+    {
+     "speaker": "M3",
+     "text": "그래도 저 고른 이유는 궁금하네요."
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "말 없는 거 좋아요. 대신 아까부터 뭘 그렇게 보고 있었는지 궁금했어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M3_REACT_GOOD"
+     },
+     {
+      "label": "괜찮아요! 제가 말 많이 할게요, 걱정 마요!",
+      "effects": {
+       "affection": 10
+      },
+      "next": "M3_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "M3_REACT_GOOD": {
+   "video": "M3_REACT_GOOD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M3",
+     "text": "…지붕이요. 저 집 지붕 각도가 예뻐서."
+    },
+    {
+     "speaker": "M3",
+     "text": "이런 얘기 들어 주는 사람은 처음이네요."
+    }
+   ],
+   "next": "M3_DATE"
+  },
+  "M3_REACT_SOSO": {
+   "video": "M3_REACT_SOSO.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M3",
+     "text": "아, 네. 감사해요."
+    },
+    {
+     "speaker": "M3",
+     "text": "…말을 채우는 것보다, 같이 조용한 게 좋은데.",
+     "style": "whisper"
+    }
+   ],
+   "next": "M3_DATE"
+  },
+  "M3_DATE": {
+   "video": "M3_DATE.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 현우가 데려간 곳은 바다가 내려다보이는 언덕이었다."
+    },
+    {
+     "speaker": "M3",
+     "text": "남의 집만 그리다가, 처음으로 제 집을 그려 봤어요."
+    },
+    {
+     "speaker": "M3",
+     "text": "어때요? 솔직하게."
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "창이 바다 쪽으로 크게 났네요. 여기 사는 사람은 안 외로웠으면 좋겠다… 그런 집 같아요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M3_INTERVIEW"
+     },
+     {
+      "label": "와, 비싸 보여요. 이런 집 지으려면 얼마나 들어요?",
+      "effects": {
+       "affection": 5
+      },
+      "next": "M3_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "M3_INTERVIEW": {
+   "video": "M3_INTERVIEW.mp4",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "M3",
+       "text": "안 외로웠으면 좋겠는 집이래요."
+      },
+      {
+       "speaker": "M3",
+       "text": "제가 그 집을 왜 그렸는지 처음으로 알았어요."
+      },
+      {
+       "speaker": "M3",
+       "text": "그 집에… 누가 같이 있으면 좋겠어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "M3",
+       "text": "좋은 분이에요. 밝고."
+      },
+      {
+       "speaker": "M3",
+       "text": "은지 씨는 제 도면 숫자를 하나하나 물어보더라고요."
+      },
+      {
+       "speaker": "M3",
+       "text": "근데 아직은… 제 그림을 같이 볼 사람인지 모르겠어요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "M3_FINAL"
+  },
+  "M3_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "M3_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "M3_END_SAD"
+    }
+   ]
+  },
+  "M3_END_HAPPY": {
+   "video": "M3_END_HAPPY.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M3",
+     "text": "설계는 오래 고민하는데요."
+    },
+    {
+     "speaker": "M3",
+     "text": "이건 처음부터 정해져 있었어요. 당신이요."
+    }
+   ],
+   "ending": {
+    "id": "M3_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "M3_END_SAD": {
+   "video": "M3_END_SAD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M3",
+     "text": "같이 있어서 편했어요. 고마워요."
+    },
+    {
+     "speaker": "M3",
+     "text": "근데 저는 제 도면을 끝까지 들여다봐 준 사람이랑 갈게요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "현우는 은지 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "M3_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  },
+  "M4_FIRST_TALK": {
+   "video": "M4_FIRST_TALK.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "M4",
+     "text": "저 고른 거 실수 아니죠? 지금이라도 바꿀 수 있어요, 진짜로."
+    },
+    {
+     "speaker": "M4",
+     "text": "저 '친구로는 진짜 좋은데'라는 말을 제일 많이 들어요."
+    }
+   ],
+   "choice": {
+    "id": "C1",
+    "options": [
+     {
+      "label": "친구로만 보이는지는 오늘 보고 정할게요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M4_REACT_GOOD"
+     },
+     {
+      "label": "편해서 좋아요! 친구처럼 지내요.",
+      "effects": {
+       "affection": 10
+      },
+      "next": "M4_REACT_SOSO"
+     }
+    ]
+   }
+  },
+  "M4_REACT_GOOD": {
+   "video": "M4_REACT_GOOD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M4",
+     "text": "…와, 방금 심장에 버그 났어요."
+    },
+    {
+     "speaker": "M4",
+     "text": "알겠어요. 오늘 진짜 열심히 할게요."
+    }
+   ],
+   "next": "M4_DATE"
+  },
+  "M4_REACT_SOSO": {
+   "video": "M4_REACT_SOSO.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "M4",
+     "text": "하하… 역시. 친구 좋죠!"
+    },
+    {
+     "speaker": "M4",
+     "text": "…또 친구구나.",
+     "style": "whisper"
+    }
+   ],
+   "next": "M4_DATE"
+  },
+  "M4_DATE": {
+   "video": "M4_DATE.mp4",
+   "loop": true,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "1:1 데이트. 정호가 준비한 건 밤 해변의 작은 불꽃놀이였다."
+    },
+    {
+     "speaker": "M4",
+     "text": "이거 한 번 해 보고 싶었어요. 게임 엔딩 장면 같잖아요."
+    },
+    {
+     "speaker": "M4",
+     "text": "저 게임 만들 때 엔딩을 제일 오래 고민하거든요. 우리는… 무슨 엔딩일까요?"
+    }
+   ],
+   "choice": {
+    "id": "C2",
+    "options": [
+     {
+      "label": "아직 세이브 포인트예요. 근데 저 이 게임 계속 하고 싶어요.",
+      "effects": {
+       "affection": 20
+      },
+      "next": "M4_INTERVIEW"
+     },
+     {
+      "label": "음… 노멀 엔딩? 하하.",
+      "effects": {
+       "affection": 5
+      },
+      "next": "M4_INTERVIEW"
+     }
+    ]
+   }
+  },
+  "M4_INTERVIEW": {
+   "video": "M4_INTERVIEW.mp4",
+   "loop": true,
+   "variants": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "lines": [
+      {
+       "speaker": "M4",
+       "text": "계속 하고 싶대요. 이 게임."
+      },
+      {
+       "speaker": "M4",
+       "text": "저 오늘 처음으로 친구 말고 다른 루트를 탄 것 같아요."
+      },
+      {
+       "speaker": "M4",
+       "text": "엔딩은 제가 잘 만들어 볼게요.",
+       "lock": "peek_heart"
+      }
+     ]
+    },
+    {
+     "when": "else",
+     "lines": [
+      {
+       "speaker": "M4",
+       "text": "진짜 좋은 분이에요. 재밌고."
+      },
+      {
+       "speaker": "M4",
+       "text": "민정 씨는 제가 긴장한 걸 바로 알아채고 물을 갖다주더라고요."
+      },
+      {
+       "speaker": "M4",
+       "text": "근데… 저는 이번에도 친구 루트인 것 같아요.",
+       "lock": "peek_heart"
+      }
+     ]
+    }
+   ],
+   "next": "M4_FINAL"
+  },
+  "M4_FINAL": {
+   "type": "branch",
+   "rules": [
+    {
+     "when": {
+      "affection": {
+       "gte": 85
+      }
+     },
+     "next": "M4_END_HAPPY"
+    },
+    {
+     "when": "else",
+     "next": "M4_END_SAD"
+    }
+   ]
+  },
+  "M4_END_HAPPY": {
+   "video": "M4_END_HAPPY.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M4",
+     "text": "엔딩 백 번 고민했는데요."
+    },
+    {
+     "speaker": "M4",
+     "text": "제가 고른 건 이거예요. 당신이요!"
+    }
+   ],
+   "ending": {
+    "id": "M4_happy",
+    "title": "HAPPY END",
+    "unlockHidden": {
+     "affection": {
+      "gte": 100
+     }
+    }
+   }
+  },
+  "M4_END_SAD": {
+   "video": "M4_END_SAD.mp4",
+   "loop": false,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "마지막 밤. 최종 선택의 시간."
+    },
+    {
+     "speaker": "M4",
+     "text": "같이 있어서 진짜 재밌었어요."
+    },
+    {
+     "speaker": "M4",
+     "text": "근데 저는 제가 떨 때 먼저 알아봐 준 사람이랑 갈래요."
+    },
+    {
+     "speaker": "narrator",
+     "text": "정호는 민정 쪽으로 걸어갔다."
+    }
+   ],
+   "ending": {
+    "id": "M4_missed",
+    "title": "엇갈린 엔딩",
+    "retry": true
+   }
+  }
+ },
+ "products": {
+  "peek_heart": {
+   "name": "속마음 엿보기",
+   "currency": "XTR",
+   "price": 15,
+   "enabled": false
+  },
+  "hidden_ending": {
+   "name": "히든 엔딩",
+   "currency": "XTR",
+   "price": 50,
+   "enabled": false
+  }
+ }
 }
